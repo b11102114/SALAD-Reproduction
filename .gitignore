@@ -146,6 +146,20 @@ dmypy.json
 # Pyre type checker
 .pyre/
 
+# Research outputs and model artifacts
+/logs/
+/weights/
+*.ckpt
+*.pth
+*.pt
+*.safetensors
+*.preds.txt
+
+# External/raw datasets and local data mounts
+/data/
+/datasets/raw/
+/datasets/images/
+
 # pytype static type analyzer
 .pytype/
 
