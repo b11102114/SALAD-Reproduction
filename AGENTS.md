@@ -7,6 +7,10 @@ Maintain an auditable reproduction of the SALAD research project while preservin
 ## Before running work
 
 - Confirm the active environment, required dataset/image roots, current branch, Git status, and remotes.
+- A failed query inside the sandbox does not prove that a host resource is absent.
+- For Conda environments, datasets, or GPU resources outside the project workspace, first diagnose sandbox, permission, shell, PATH, and host-context differences.
+- When needed, request the minimum additional permission required for read-only inspection and complete the query rather than delegating it to the user.
+- Do not record a resource as absent or present unless that state was verified in the relevant host context; distinguish inaccessible/unknown from absent.
 - Do not modify, move, delete, or overwrite original data, logs, checkpoints, or experiment outputs. Preserve existing user changes.
 - Do not launch long training or evaluation jobs, delete data, or force-push without explicit authorization.
 

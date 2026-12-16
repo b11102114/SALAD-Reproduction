@@ -34,10 +34,9 @@ experiment output was regenerated while preparing this record.
 
 ## Git and licensing context
 
-- Branch at audit time: `main`
-- HEAD at audit time: `6aede13a3f6c25750bf7fde10209c06cb73060bb`
-- Remote: `https://github.com/serizba/salad.git`
-- Upstream repository identified by the configured remote: `serizba/salad`
+- Branch at initial audit: `main`
+- Upstream baseline at initial audit: `6aede13a3f6c25750bf7fde10209c06cb73060bb`
+- Current remotes: `upstream` → `https://github.com/serizba/salad.git`; `origin` → `https://github.com/b11102114/SALAD-Reproduction.git`
 - License file: [`../LICENSE`](../LICENSE), GNU General Public License v3
 - Current working-tree changes are not included in the upstream commit claim.
 
@@ -57,10 +56,43 @@ The checked-in [`environment.yml`](../environment.yml) defines:
 - pytorch-metric-learning 2.3.0
 - torchmetrics 1.2.0
 
-The local training log reports execution from `/home/user/miniconda3/envs/A2GC`
-on an NVIDIA GeForce RTX 3090 with CUDA available. The complete A2GC package
-export is not present, so the relationship between the checked-in `salad`
-definition and the actual A2GC environment remains unresolved.
+### Historical training environment evidence
+
+The local-only historical [`train_salad.log`](../train_salad.log) identifies
+Python 3.10 site-package paths under `/home/user/miniconda3/envs/A2GC`, an
+NVIDIA GeForce RTX 3090, and CUDA availability at training time. It also reports
+that xFormers was unavailable to the DINOv2 runtime. These are historical
+observations only; the log does not record package version numbers and does not
+establish that the environment still exists on the current host.
+
+### Current A2GC environment inspection (2026-12-16)
+
+The earlier sandbox-only search could not see `/home/user/miniconda3`; that
+result reflected sandbox filesystem isolation, not host absence. Using the
+approved read-only sandbox-external query on `user-hislab`, Conda reported
+`/home/user/miniconda3/envs/A2GC` as present. The complete package snapshot is
+[`environment/A2GC-current.yml`](environment/A2GC-current.yml), exported with
+`conda env export --name A2GC --no-builds`. Its machine-specific `prefix` was
+removed; no package or Conda setting was changed. The export was reviewed and
+contains no credentials or private package URLs.
+
+| Component | Author `environment.yml` | Installed in A2GC | Comparison |
+| --- | --- | --- | --- |
+| Python | 3.10 | 3.10.22 | Same minor; patch version is pinned in current snapshot |
+| PyTorch | 2.1.0 | 2.1.0+cu121 | Same upstream version; CUDA 12.1 build |
+| CUDA | `pytorch-cuda=12.1` | PyTorch build `cu121`; host `nvidia-smi` reports driver 580.196.07 and CUDA 13.0 | Runtime build and host driver report are distinct |
+| torchvision | 0.16.0 | 0.16.0+cu121 | Same upstream version; CUDA 12.1 build |
+| PyTorch Lightning | 2.1.2 | 2.1.2 | Match |
+| xformers | Declared, unpinned | Not listed in A2GC package inventory | Missing from current environment; historical log also says unavailable |
+| FAISS | `faiss-gpu=1.7.2` | `faiss-cpu=1.8.0` | CPU package and version differ from author declaration; no FAISS GPU package listed |
+| pandas | 2.1.3 | 2.1.3 | Match |
+| pytorch-metric-learning | 2.3.0 | 2.3.0 | Match |
+| torchmetrics | 1.2.0 | 1.2.0 | Match |
+| prettytable | 3.9.0 | 3.9.0 | Match |
+
+The GPU query reported an NVIDIA GeForce RTX 3090. The installed-package
+inventory came from `conda list --name A2GC`; absence statements above refer to
+that inventory on the host, not to the sandbox view.
 
 ## Dataset configuration
 
@@ -71,8 +103,12 @@ training log reports 23 cities, 62,514 places, and 524,701 images. The run used
 batch size 60 places × 4 images, 224 × 224 inputs, 10 workers, and the city list
 stored in `hparams.yaml`.
 
-The required external path was not present at audit time, so training is not
-currently rerunnable from this checkout alone.
+The configured training root resolves from the project working directory to
+`/home/user/data/GSVCities`. A sandbox query could not see `/home/user/data`,
+but an approved host-side read-only check confirmed the root and both
+`Dataframes/` and `Images/` directories exist. `Dataframes/` contains CSVs for
+the 23 configured cities. This confirms expected directories, not integrity or
+completeness of every image file.
 
 ### Evaluation indexes
 
@@ -89,10 +125,22 @@ indexes and ground truth. Their recorded counts are:
 | Nordland | 27,592 | 2,760 | 2,760 | `local_log` |
 | SPED | 607 | 607 | 607 | `local_log` |
 
-The corresponding external image roots (`/home/user/data/GSVCities`,
-`../data/Pittsburgh`, `../data/mapillary`, `../data/Nordland`, and
-`../data/SPEDTEST`) were not present during the audit. The index files alone are
-therefore insufficient to rerun evaluation.
+Host-side read-only checks confirmed the configured image roots and expected
+top-level structure:
+
+| Dataset | Resolved root | Host check | Sandbox check |
+| --- | --- | --- | --- |
+| GSV-Cities | `/home/user/data/GSVCities` | Present; `Dataframes/`, `Images/` present, and 23 city CSVs observed | `/home/user/data` not visible; sandbox returned “No such file or directory” |
+| Pittsburgh | `/home/user/data/Pittsburgh` | Present; `datasets/`, `queries_real/`, and numbered image directories observed | Not visible under `/home/user/data` |
+| MSLS / Mapillary | `/home/user/data/mapillary` | Present; `train_val/` with `sf/` and `cph/` observed | Not visible under `/home/user/data` |
+| Nordland | `/home/user/data/Nordland` | Present; `ref/` and `query/` observed | Not visible under `/home/user/data` |
+| SPED | `/home/user/data/SPEDTEST` | Present; `ref/` and `query/` observed | Not visible under `/home/user/data` |
+
+The dataset indexes and ground truth under the repository's `datasets/` are
+separately present in the project workspace. Sandbox “No such file or
+directory” results for `/home/user/data` were an isolated filesystem view, not
+evidence that host datasets are missing. Directory presence alone does not
+verify every image or dataset file.
 
 ## Training and evaluation commands
 
@@ -128,7 +176,7 @@ sets `pitts30k_val` and `pitts30k_test`.
 | MSLS challenge/test evaluation | Not confirmed | Test ground truth is absent |
 | Nordland rerun | Not confirmed | No local evaluation log and image root absent |
 | SPED rerun | Not confirmed | No local evaluation log and image root absent |
-| Exact A2GC package manifest | Missing | Not present in checkout |
+| Current A2GC package snapshot | Complete | Host-side `conda env export`; sanitized file linked above |
 | Seed and exact command history | Missing | Not recorded in available files |
 
 ## Local experiment results
@@ -209,7 +257,9 @@ training log, checkpoints, and model weights should stay excluded.
 
 ## Known limitations and next actions
 
-1. Export the actual A2GC environment without modifying the repository.
+1. Revisit the A2GC environment snapshot if the original Conda installation or
+   an existing environment export becomes available; do not substitute the
+   author's `salad` definition for an observed A2GC export.
 2. Restore or document the external dataset roots before any rerun.
 3. Record exact commands, seed, GPU, commit, checkpoint, and dataset split for
    each future evaluation.
