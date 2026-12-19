@@ -18,6 +18,7 @@ Maintain an auditable reproduction of the SALAD research project while preservin
 
 - Record the actual command and parameters, environment, dataset/split, seed (if recorded), checkpoint, Git commit, and evaluation results for each experiment. Leave unrecorded fields blank; do not infer them.
 - Every reported value must identify its evidence source. Use `local_log`, `official_readme`, or `unknown`; unknown information must not be guessed.
+- Use the `paper` source label for claims transcribed from a cited paper/table, keeping these separate from local reproduction results.
 - Preserve original logs and outputs. Add only security-reviewed, appropriately small evidence snapshots when needed, with source paths and provenance.
 - After an experiment, update `reproduction/README.md` and `reproduction/experiments.csv` so claims and evidence remain traceable.
 

@@ -1,15 +1,41 @@
 # SALAD Reproduction Record
 
 This directory records the reproducibility evidence currently present in this
-working tree. It separates local experiment evidence from values copied from
-the repository README. Unknown values are intentionally left unfilled.
+working tree. It separates local experiment evidence from values in the
+preserved upstream README and cited paper. Unknown values are intentionally
+left unfilled.
+
+## Summary
+
+The locally trained epoch-3 model has lower R@1/R@5 than the official
+checkpoint on all four evaluated datasets; R@10 is mixed. The paper values
+below are separate from local evaluations. See the [local evaluation
+evidence](#322322-evaluation-results), [paper-source section](#paper-results-paper),
+and linked [checkpoint comparison](evidence/checkpoint_state_dict_comparison.md).
+
+| Dataset / split | Model / source | R@1 | R@5 | R@10 | Evidence source |
+| --- | --- | ---: | ---: | ---: | --- |
+| Pitts250k-test | Paper DINOv2 SALAD | 95.1 | 98.5 | 99.1 | `paper` |
+| Pitts250k-test | Official `dino_salad.ckpt` | 95.10 | 98.59 | 99.17 | `local_log` |
+| Pitts250k-test | Local `my_salad_ep03.ckpt` | 94.88 | 98.51 | 99.21 | `local_log` |
+| MSLS-val | Paper result not recorded here | — | — | — | `unknown` |
+| MSLS-val | Preserved upstream README | 92.2 | 96.4 | 97.0 | `official_readme` |
+| MSLS-val | Official `dino_salad.ckpt` | 92.03 | 96.35 | 96.89 | `local_log` |
+| MSLS-val | Local `my_salad_ep03.ckpt` | 91.62 | 96.22 | 96.49 | `local_log` |
+| Nordland | Paper result not recorded here | — | — | — | `unknown` |
+| Nordland | Preserved upstream README | 76.0 | 89.2 | 92.0 | `official_readme` |
+| Nordland | Official `dino_salad.ckpt` | 76.49 | 89.35 | 91.99 | `local_log` |
+| Nordland | Local `my_salad_ep03.ckpt` | 73.70 | 88.22 | 92.14 | `local_log` |
+| SPED | Paper DINOv2 SALAD | 92.1 | 96.2 | 96.5 | `paper` |
+| SPED | Official `dino_salad.ckpt` | 92.09 | 96.05 | 96.54 | `local_log` |
+| SPED | Local `my_salad_ep03.ckpt` | 91.27 | 95.55 | 96.87 | `local_log` |
 
 ## Evidence and provenance
 
 | Source label | Meaning |
 | --- | --- |
 | `local_log` | Value read from a local log, metrics file, checkpoint inventory, or source configuration. |
-| `official_readme` | Value reproduced from the repository's existing `README.md`; it is not treated as a local rerun. |
+| `official_readme` | Value reproduced from the preserved upstream [`docs/ORIGINAL_README.md`](../docs/ORIGINAL_README.md); it is not treated as a local rerun. |
 | `paper` | Value read from Table 1 of SALAD, arXiv:2311.15937v1. |
 | `unknown` | Not established by the files currently available. |
 
@@ -246,7 +272,8 @@ the following DINOv2 SALAD metrics; these are paper values, not local reruns.
 
 ## Official README results
 
-These values are copied from the existing repository README and are labelled
+These values are copied from the preserved upstream README in
+[`../docs/ORIGINAL_README.md`](../docs/ORIGINAL_README.md) and are labelled
 `official_readme`; they are not local reproduction results:
 
 | Dataset | R@1 | R@5 | R@10 | Source |
