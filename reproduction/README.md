@@ -100,7 +100,7 @@ The earlier sandbox-only search could not see `/home/user/miniconda3`; that
 result reflected sandbox filesystem isolation, not host absence. Using the
 approved read-only sandbox-external query on `user-hislab`, Conda reported
 `/home/user/miniconda3/envs/A2GC` as present. The complete package snapshot is
-[`environment/A2GC-current.yml`](environment/A2GC-current.yml), exported with
+[`environment/salad.yml`](environment/salad.yml), exported with
 `conda env export --name A2GC --no-builds`. Its machine-specific `prefix` was
 removed; no package or Conda setting was changed. The export was reviewed and
 contains no credentials or private package URLs.

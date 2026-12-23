@@ -1,7 +1,7 @@
-# Sanitized snapshot of the existing A2GC environment.
+# Sanitized snapshot of the environment used for the SALAD reproduction.
 # Captured 2026-12-16 via `conda env export --name A2GC --no-builds`.
 # The machine-specific `prefix` line was intentionally omitted.
-name: A2GC
+name: salad
 channels:
   - defaults
 dependencies:
