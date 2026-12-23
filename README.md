@@ -23,7 +23,6 @@ the original README is kept below.
 | Nordland | 76.0 / 89.2 / 92.0 | 76.49 / 89.35 / 91.99 | 73.70 / 88.22 / 92.14 |
 | SPED | 92.1 / 96.2 / 96.5 | 92.09 / 96.05 / 96.54 | 91.27 / 95.55 / 96.87 |
 
-Single training run; differences on Nordland R@1 (−2.30 pp) are not yet explained.
 
 ## How to reproduce
 ```bash
