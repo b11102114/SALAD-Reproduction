@@ -11,7 +11,7 @@ This project aims to understand how SALAD uses optimal transport-based feature a
 
 The repository is based on the [official SALAD implementation](https://github.com/serizba/salad).
 
-Experiment configurations, environment details, and reproduction records are documented in [reproduction/README.md](reproduction/README.md).
+Experiment configurations, environment details, and reproduction records are documented in [reproduction](reproduction).
 
 ## Reference
 
