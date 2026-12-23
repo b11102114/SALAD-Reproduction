@@ -27,4 +27,53 @@ Paper values are from the DINOv2 SALAD (8192 + 256) row of the original paper.
 Single training run; the R@1 gap on Nordland (−2.30 pp) has not been investigated further.
 
 ## How to reproduce
-Follow the setup, training, and evaluation instructions
+
+**1. Environment.** The environment actually used is
+[reproduction/environment/A2GC-current.yml](reproduction/environment/A2GC-current.yml)
+(no xFormers, `faiss-cpu` instead of `faiss-gpu`).
+```bash
+conda env create -f reproduction/environment/A2GC-current.yml
+conda activate A2GC
+```
+
+**2. Datasets.** Download the images and place them next to this repository
+in `../data/` (GSV-Cities for training; Pittsburgh, MSLS, Nordland, SPED for
+evaluation). Download links and paths are in
+[docs/ORIGINAL_README.md](docs/ORIGINAL_README.md) and
+[reproduction/README.md](reproduction/README.md).
+
+**3. Train** (4 epochs, about 36 minutes on one RTX 3090), then convert the
+Lightning checkpoint for `eval.py`:
+```bash
+python3 main.py
+python3 scripts/extract_state_dict.py \
+  --src 'logs/lightning_logs/version_0/checkpoints/<epoch-3>.ckpt' \
+  --dst weights/my_salad_ep03.ckpt
+```
+
+**4. Evaluate.** Download the
+[official checkpoint](https://drive.google.com/file/d/1u83Dmqmm1-uikOPr58IIhfIzDYwFxCy1/view?usp=sharing)
+to `weights/dino_salad.ckpt`, then run:
+```bash
+python3 eval.py --ckpt_path weights/dino_salad.ckpt --image_size 322 322 \
+    --batch_size 64 --val_datasets pitts250k_test MSLS Nordland SPED
+python3 eval.py --ckpt_path weights/my_salad_ep03.ckpt --image_size 322 322 \
+    --batch_size 64 --val_datasets pitts250k_test MSLS Nordland SPED
+```
+
+## License and acknowledgement
+The model and training code are by Sergio Izquierdo and Javier Civera
+([serizba/salad](https://github.com/serizba/salad)) and are released under the
+[GNU GPLv3](LICENSE). This repository keeps the same license. The only code
+change is one line in `main.py` (validation sets). If you use this work,
+please cite the original paper:
+
+```bibtex
+@InProceedings{Izquierdo_CVPR_2024_SALAD,
+    author    = {Izquierdo, Sergio and Civera, Javier},
+    title     = {Optimal Transport Aggregation for Visual Place Recognition},
+    booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+    month     = {June},
+    year      = {2024},
+}
+```
