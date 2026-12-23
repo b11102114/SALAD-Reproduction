@@ -65,15 +65,6 @@ Training configuration and metrics are available in [reproduction/](reproduction
 - [hparams.yaml](reproduction/hparams.yaml) — Training configuration.
 - [metrics.csv](reproduction/metrics.csv) — Training and validation metrics.
 
-## Reference
-
-S. Izquierdo and J. Civera, "Optimal Transport Aggregation for Visual Place Recognition," CVPR 2024.
-
-- [Paper](https://openaccess.thecvf.com/content/CVPR2024/html/Izquierdo_Optimal_Transport_Aggregation_for_Visual_Place_Recognition_CVPR_2024_paper.html)
-- [Official Repository](https://github.com/serizba/salad)
-
-The original implementation is licensed under GNU GPLv3, which is retained in this repository.
-
 
 ## Citation
 
