@@ -1,8 +1,8 @@
 # SALAD Reproduction (IMS Final Project, Fall 2026)
 
-This fork reproduces **DINOv2 SALAD** (Izquierdo & Civera, CVPR 2024) for the
-Intelligent Manufacturing Systems course. It is not the official repository;
-the original README is kept below.
+This repository reproduces **DINOv2 SALAD** (Izquierdo & Civera, CVPR 2024;
+[official code](https://github.com/serizba/salad)) for the Intelligent
+Manufacturing Systems course. It is not the official repository.
 
 ## Changes from the official setup
 - Validation during training uses **Pittsburgh 30k only** (the official config also uses MSLS-val).
@@ -23,12 +23,8 @@ the original README is kept below.
 | Nordland | 76.0 / 89.2 / 92.0 | 76.49 / 89.35 / 91.99 | 73.70 / 88.22 / 92.14 |
 | SPED | 92.1 / 96.2 / 96.5 | 92.09 / 96.05 / 96.54 | 91.27 / 95.55 / 96.87 |
 
+Paper values are from the DINOv2 SALAD (8192 + 256) row of the original paper.
+Single training run; the R@1 gap on Nordland (−2.30 pp) has not been investigated further.
 
 ## How to reproduce
-Follow the setup, training, and evaluation instructions in the official repository:
-https://github.com/serizba/salad
-
-The only differences in this reproduction are listed in *Changes from the official setup* above.
-
----
-*(Original README below)*
+Follow the setup, training, and evaluation instructions
