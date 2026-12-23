@@ -15,11 +15,48 @@ The experiments follow the [official SALAD implementation](https://github.com/se
 
 Recall@K (%) on four VPR benchmarks.
 
-| Method | MSLS-val R@1 | R@5 | R@10 | Nordland R@1 | R@5 | R@10 | Pitts250k-test R@1 | R@5 | R@10 | SPED R@1 | R@5 | R@10 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Paper | 92.2 | 96.4 | 97.0 | 76.0 | 89.2 | 92.0 | 95.1 | 98.5 | 99.1 | 92.1 | 96.2 | 96.5 |
-| Official Weights | 92.03 | 96.35 | 96.89 | 76.49 | 89.35 | 91.99 | 95.10 | 98.59 | 99.17 | 92.09 | 96.05 | 96.54 |
-| Ours | 91.62 | 96.22 | 96.49 | 73.70 | 88.22 | 92.14 | 94.88 | 98.51 | 99.21 | 91.27 | 95.55 | 96.87 |
+
+<table>
+  <thead>
+    <tr>
+      <th rowspan="2">Method</th>
+      <th colspan="3">MSLS Val</th>
+      <th colspan="3">Nordland</th>
+      <th colspan="3">Pitts250k-test</th>
+      <th colspan="3">SPED</th>
+    </tr>
+    <tr>
+      <th>R@1</th><th>R@5</th><th>R@10</th>
+      <th>R@1</th><th>R@5</th><th>R@10</th>
+      <th>R@1</th><th>R@5</th><th>R@10</th>
+      <th>R@1</th><th>R@5</th><th>R@10</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Paper</td>
+      <td>92.2</td><td>96.4</td><td>97.0</td>
+      <td>76.0</td><td>89.2</td><td>92.0</td>
+      <td>95.1</td><td>98.5</td><td>99.1</td>
+      <td>92.1</td><td>96.2</td><td>96.5</td>
+    </tr>
+    <tr>
+      <td>Official Weights</td>
+      <td>92.03</td><td>96.35</td><td>96.89</td>
+      <td>76.49</td><td>89.35</td><td>91.99</td>
+      <td>95.10</td><td>98.59</td><td>99.17</td>
+      <td>92.09</td><td>96.05</td><td>96.54</td>
+    </tr>
+    <tr>
+      <td>Ours</td>
+      <td>91.62</td><td>96.22</td><td>96.49</td>
+      <td>73.70</td><td>88.22</td><td>92.14</td>
+      <td>94.88</td><td>98.51</td><td>99.21</td>
+      <td>91.27</td><td>95.55</td><td>96.87</td>
+    </tr>
+  </tbody>
+</table>
+
 
 ### Experiment Records
 
