@@ -6,7 +6,6 @@ A reproduction study of **SALAD: Optimal Transport Aggregation for Visual Place 
 
 This project aims to understand how SALAD uses optimal transport-based feature assignment and aggregation to construct global descriptors for visual place recognition (VPR).
 
-The study focuses on analyzing the original method, reproducing its training and evaluation results, and exploring potential research directions. No modifications are made to the original model architecture.
 
 ## Reproduction
 
