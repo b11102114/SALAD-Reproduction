@@ -25,12 +25,10 @@ the original README is kept below.
 
 
 ## How to reproduce
-```bash
-conda env create -f environment.yml
-python3 main.py                      # train
-python3 eval.py --ckpt_path <ckpt> --image_size 322 322 --batch_size 64 \
-    --val_datasets MSLS Nordland SPED pitts250k_test
-```
+Follow the setup, training, and evaluation instructions in the official repository:
+https://github.com/serizba/salad
+
+The only differences in this reproduction are listed in *Changes from the official setup* above.
 
 ---
 *(Original README below)*
