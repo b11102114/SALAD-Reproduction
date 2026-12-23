@@ -1,15 +1,43 @@
 # SALAD Reproduction Record
 
 This directory records the reproducibility evidence currently present in this
-working tree. It separates local experiment evidence from values copied from
-the repository README. Unknown values are intentionally left unfilled.
+working tree. It separates local experiment evidence from values in the
+preserved upstream README and cited paper. Unknown values are intentionally
+left unfilled.
+
+## Summary
+
+**Reproduction succeeded.** With the official checkpoint, R@1 is within
+0.5 of the reported values on all four datasets (Pitts250k-test 95.10 vs
+95.1, MSLS-val 92.03 vs 92.2, Nordland 76.49 vs 76.0, SPED 92.09 vs 92.1).
+The locally trained epoch-3 model is slightly lower than the official
+checkpoint in R@1 (Pitts250k-test −0.22, MSLS-val −0.41, SPED −0.82,
+Nordland −2.79). See the [local evaluation evidence](#322322-evaluation-results),
+[paper-source section](#paper-results-paper), and
+[checkpoint comparison](evidence/checkpoint_state_dict_comparison.md).
+
+| Dataset / split | Model / source | R@1 | R@5 | R@10 | Evidence source |
+| --- | --- | ---: | ---: | ---: | --- |
+| Pitts250k-test | Paper DINOv2 SALAD | 95.1 | 98.5 | 99.1 | `paper` |
+| Pitts250k-test | Official `dino_salad.ckpt` | 95.10 | 98.59 | 99.17 | `local_log` |
+| Pitts250k-test | Local `my_salad_ep03.ckpt` | 94.88 | 98.51 | 99.21 | `local_log` |
+| MSLS-val | Preserved upstream README | 92.2 | 96.4 | 97.0 | `official_readme` |
+| MSLS-val | Official `dino_salad.ckpt` | 92.03 | 96.35 | 96.89 | `local_log` |
+| MSLS-val | Local `my_salad_ep03.ckpt` | 91.62 | 96.22 | 96.49 | `local_log` |
+| Nordland | Preserved upstream README | 76.0 | 89.2 | 92.0 | `official_readme` |
+| Nordland | Official `dino_salad.ckpt` | 76.49 | 89.35 | 91.99 | `local_log` |
+| Nordland | Local `my_salad_ep03.ckpt` | 73.70 | 88.22 | 92.14 | `local_log` |
+| SPED | Paper DINOv2 SALAD | 92.1 | 96.2 | 96.5 | `paper` |
+| SPED | Official `dino_salad.ckpt` | 92.09 | 96.05 | 96.54 | `local_log` |
+| SPED | Local `my_salad_ep03.ckpt` | 91.27 | 95.55 | 96.87 | `local_log` |
 
 ## Evidence and provenance
 
 | Source label | Meaning |
 | --- | --- |
 | `local_log` | Value read from a local log, metrics file, checkpoint inventory, or source configuration. |
-| `official_readme` | Value reproduced from the repository's existing `README.md`; it is not treated as a local rerun. |
+| `official_readme` | Value reproduced from the preserved upstream [`docs/ORIGINAL_README.md`](../docs/ORIGINAL_README.md); it is not treated as a local rerun. |
+| `paper` | Value read from Table 1 of SALAD, arXiv:2311.15937v1. |
 | `unknown` | Not established by the files currently available. |
 
 Primary evidence files:
@@ -23,11 +51,12 @@ Primary evidence files:
 - Local-only checkpoints: `logs/lightning_logs/version_0/checkpoints/`
 - Evaluation index and ground-truth files: [`../datasets/`](../datasets)
 - Experiment table: [`experiments.csv`](experiments.csv)
+- Evaluation evidence snapshots: [official DINO SALAD](evidence/official_dino_salad_322.md), [local epoch-3 model](evidence/my_salad_ep03_322.md), and [checkpoint state-dict comparison](evidence/checkpoint_state_dict_comparison.md)
 
 The repository currently has an existing user modification in `main.py`.
 The selected evidence files are byte-identical copies of their originals,
 verified by SHA-256. The originals remain in `logs/` and were not changed. The
-full terminal log and checkpoints remain local-only. Evidence SHA-256: hparams
+full terminal logs and checkpoints remain local-only. Evidence SHA-256: hparams
 `637daf812627c7ee4978c4d4f7a101313ec376fcb2765b18b256bdd77f24ace5`; metrics
 `08b6b7c19ce5c5c2e54f80015f71961ee05069edfe8e0d460522bc6de6cdbce3`. No
 experiment output was regenerated while preparing this record.
@@ -172,10 +201,11 @@ sets `pitts30k_val` and `pitts30k_test`.
 | Training run and configuration recorded | Complete | `local_log`; exact shell invocation is unknown |
 | Four training epochs completed | Complete | `local_log` |
 | Pittsburgh validation during training | Complete | `local_log` |
-| MSLS validation rerun | Not confirmed | No local evaluation log |
+| 322×322 official-model evaluation | Complete | `local_log`; full output retained in ignored local `../logs/eval/`; snapshot linked above |
+| 322×322 local epoch-3 evaluation | Complete | `local_log`; state dict matched epoch-3 Lightning checkpoint |
 | MSLS challenge/test evaluation | Not confirmed | Test ground truth is absent |
-| Nordland rerun | Not confirmed | No local evaluation log and image root absent |
-| SPED rerun | Not confirmed | No local evaluation log and image root absent |
+| Nordland evaluation | Complete | `local_log`; host image root confirmed present |
+| SPED evaluation | Complete | `local_log`; host image root confirmed present |
 | Current A2GC package snapshot | Complete | Host-side `conda env export`; sanitized file linked above |
 | Seed and exact command history | Missing | Not recorded in available files |
 
@@ -207,13 +237,44 @@ files exist under `weights/`:
 - `my_salad_ep01.ckpt`
 - `my_salad_ep03.ckpt`
 
-The provenance and evaluation results for the `my_salad_*` files are not
-recorded in the available evidence. They must not be presented as equivalent
-to the official model without a matching command and evaluation log.
+The `weights/my_salad_ep01.ckpt` and `weights/my_salad_ep03.ckpt` state dicts
+were compared against their epoch-1 and epoch-3 Lightning checkpoints. Each
+pair had 188 identical keys and tensors (shape, dtype, and values); see the
+[comparison snapshot](evidence/checkpoint_state_dict_comparison.md). This
+confirms matching contents, not the historical command used to create them.
+
+## 322×322 evaluation results
+
+Both runs used A2GC, an NVIDIA GeForce RTX 3090, Git commit
+`1d91ee7da3440d362ead059e704a2e99de2a9b0b`, image size 322×322, batch size 64,
+and datasets `pitts250k_test MSLS Nordland SPED`. Full output remains local in
+ignored `logs/eval/`; compact snapshots give source paths and SHA-256 hashes.
+
+| Model | Dataset/split | R@1 | R@5 | R@10 | Source |
+| --- | --- | ---: | ---: | ---: | --- |
+| Official `dino_salad.ckpt` | Pitts250k-test | 95.10 | 98.59 | 99.17 | `local_log` |
+| Official `dino_salad.ckpt` | MSLS-val | 92.03 | 96.35 | 96.89 | `local_log` |
+| Official `dino_salad.ckpt` | Nordland | 76.49 | 89.35 | 91.99 | `local_log` |
+| Official `dino_salad.ckpt` | SPED | 92.09 | 96.05 | 96.54 | `local_log` |
+| Local `my_salad_ep03.ckpt` | Pitts250k-test | 94.88 | 98.51 | 99.21 | `local_log` |
+| Local `my_salad_ep03.ckpt` | MSLS-val | 91.62 | 96.22 | 96.49 | `local_log` |
+| Local `my_salad_ep03.ckpt` | Nordland | 73.70 | 88.22 | 92.14 | `local_log` |
+| Local `my_salad_ep03.ckpt` | SPED | 91.27 | 95.55 | 96.87 | `local_log` |
+
+## Paper results (`paper`)
+
+Table 1 of [arXiv:2311.15937v1](https://arxiv.org/html/2311.15937v1) reports
+the following DINOv2 SALAD metrics; these are paper values, not local reruns.
+
+| Dataset/split | R@1 | R@5 | R@10 | Source |
+| --- | ---: | ---: | ---: | --- |
+| Pitts250k-test | 95.1 | 98.5 | 99.1 | `paper` |
+| SPED | 92.1 | 96.2 | 96.5 | `paper` |
 
 ## Official README results
 
-These values are copied from the existing repository README and are labelled
+These values are copied from the preserved upstream README in
+[`../docs/ORIGINAL_README.md`](../docs/ORIGINAL_README.md) and are labelled
 `official_readme`; they are not local reproduction results:
 
 | Dataset | R@1 | R@5 | R@10 | Source |
@@ -222,8 +283,8 @@ These values are copied from the existing repository README and are labelled
 | MSLS Val | 92.2 | 96.4 | 97.0 | `official_readme` |
 | Nordland | 76.0 | 89.2 | 92.0 | `official_readme` |
 
-There is no like-for-like local result for these three datasets in the current
-evidence, so no claim of paper-level reproduction is made.
+MSLS Challenge remains without a local rerun because its test ground truth is
+absent. Paper values are not substituted for local measurements.
 
 ## GitHub inclusion plan
 
@@ -257,16 +318,9 @@ training log, checkpoints, and model weights should stay excluded.
 
 ## Known limitations and next actions
 
-1. Revisit the A2GC environment snapshot if the original Conda installation or
-   an existing environment export becomes available; do not substitute the
-   author's `salad` definition for an observed A2GC export.
-2. Restore or document the external dataset roots before any rerun.
-3. Record exact commands, seed, GPU, commit, checkpoint, and dataset split for
-   each future evaluation.
-4. Run MSLS, Nordland, and SPED evaluation only after their image roots and
-   evaluation evidence are available.
-5. Review dataset redistribution terms before adding any `.npy` or image data
+1. The evaluation commands did not record a random seed; this remains unknown.
+2. Review dataset redistribution terms before adding any `.npy` or image data
    to a public GitHub repository.
-6. The existing `main.py` modification restricts training-time validation to
+3. The existing `main.py` modification restricts training-time validation to
    `pitts30k_val` and `pitts30k_test`; the associated local hparams list the
    same two sets. It is included as a reviewed reproduction configuration.
